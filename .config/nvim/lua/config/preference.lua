@@ -107,6 +107,22 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     end
   end,
 })
+-- bluloco の markdown 見出しは H1・H2 がどちらも青で太字もないため、
+-- 階層ごとに色を分けて太字にする。
+-- markview の見出しも同じ色にリンクし、<Leader>md で切り替えても色を変えない
+-- (markview は定義済みのグループを上書きしない)
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    local heading_colors = { "#f9c859", "#3fc56b", "#10b3fe", "#ff78f8", "#ce9888", "#abb2bf" }
+    for level, color in ipairs(heading_colors) do
+      local heading = "@markup.heading." .. level .. ".markdown"
+      vim.api.nvim_set_hl(0, heading, { fg = color, bold = true })
+      vim.api.nvim_set_hl(0, "@markup.heading." .. level, { link = heading })
+      vim.api.nvim_set_hl(0, "MarkviewHeading" .. level, { link = heading })
+      vim.api.nvim_set_hl(0, "MarkviewHeading" .. level .. "Sign", { link = heading })
+    end
+  end,
+})
 vim.cmd("colorscheme bluloco")
 
 -- ポップアップメニューの不要な項目を削除
