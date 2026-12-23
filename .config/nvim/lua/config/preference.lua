@@ -123,7 +123,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     end
   end,
 })
-vim.cmd("colorscheme bluloco")
+vim.cmd("colorscheme iceberg")
 
 -- ポップアップメニューの不要な項目を削除
 vim.cmd.aunmenu({ "PopUp.How-to\\ disable\\ mouse" })
