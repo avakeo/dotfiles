@@ -3,30 +3,46 @@ return {
   dependencies = { "nvim-web-devicons" },
   event = "VimEnter",
   config = function()
-    -- モード別カラー (bluloco テーマに合わせた配色)
-    local mode_colors = {
-      n  = "#569cd6", -- Normal  : 青
-      i  = "#f44747", -- Insert  : 赤
-      v  = "#ce9178", -- Visual  : オレンジ
-      V  = "#ce9178", -- V-Line  : オレンジ
-      ["\22"] = "#ce9178", -- V-Block: オレンジ
-      c  = "#98c379", -- Command : 黄緑
-      R  = "#f44747", -- Replace : 赤
-      s  = "#ce9178", -- Select  : オレンジ
-      S  = "#ce9178", -- S-Line  : オレンジ
+    -- vim の lightline (~/.vim/autoload/lightline/colorscheme/dotfiles.vim) と同じ配色
+    local c = {
+      fg_dark = "#1e1e1e",
+      fg_light = "#d4d4d4",
+      bg_dark = "#1e1e1e",
+      bg_mid = "#2d2d2d",
+      blue = "#569cd6",
+      red = "#f44747",
+      orange = "#ce9178",
+      gray = "#888888",
+      green = "#98c379",
     }
-    local function mode_color()
-      return { bg = mode_colors[vim.fn.mode()] or "#569cd6", fg = "#1e1e1e", gui = "bold" }
+    local function mode(color)
+      return {
+        a = { fg = c.fg_dark, bg = color, gui = "bold" },
+        b = { fg = c.fg_light, bg = c.bg_mid },
+        c = { fg = c.fg_light, bg = c.bg_dark },
+      }
     end
+    local theme = {
+      normal = mode(c.blue),
+      insert = mode(c.red),
+      replace = mode(c.red),
+      visual = mode(c.orange),
+      command = mode(c.green),
+      inactive = {
+        a = { fg = c.gray, bg = c.bg_mid },
+        b = { fg = c.gray, bg = c.bg_mid },
+        c = { fg = c.gray, bg = c.bg_dark },
+      },
+    }
 
     require("lualine").setup({
       options = {
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
-        theme = "horizon",
+        theme = theme,
       },
       sections = {
-        lualine_a = { { "mode", color = mode_color } },
+        lualine_a = { "mode" },
         lualine_b = { { "filename", path = 1 }, "branch" },
         lualine_c = {
           {
